@@ -92,6 +92,8 @@
   const trackCfg = (t) => (((DATA.config || {}).tracks || {})[t || prefs.track]) || { code: "CCAR-" + (t || prefs.track), name: t || prefs.track, fullName: "", placeholders: [] };
   const trackIds = () => Object.keys((DATA.config || {}).tracks || { F: 1, P: 1 });
   const trackSets = () => DATA.sets.filter((s) => (s.track || "F") === prefs.track);
+  // Random mocks use only the sets in sets/ (current exam guide). Older study-pack files are the fallback.
+  const randomPool = () => { const all = trackPool(), cur = all.filter((k) => !k.startsWith("../")); return cur.length ? cur : all; };
   const trackPool = () => Object.keys(DATA.q).filter((k) => (DATA.q[k].track || "F") === prefs.track);
 
   const ICON = {
@@ -193,13 +195,13 @@
   }
   function randomSpec() {
     const rm = DATA.config.randomMock || { questions: 40, minutes: 60 };
-    const n = Math.min(rm.questions, trackPool().length);
+    const n = Math.min(rm.questions, randomPool().length);
     return { n, minutes: Math.round((rm.minutes * n) / rm.questions) };
   }
   function startRandom() {
     const { n, minutes } = randomSpec();
-    const all = shuffle(trackPool());
-    startAttempt({ title: `Random mock · ${n} Q from all ${trackCfg().name} sets`, code: `CCAR${prefs.track}-RND`, kind: "random", qkeys: all.slice(0, n),
+    const all = shuffle(randomPool());
+    startAttempt({ title: `Random mock · ${n} Q · ${trackCfg().name}`, code: `CCAR${prefs.track}-RND`, kind: "random", qkeys: all.slice(0, n),
       minutes, shuffleO: prefs.shuffleO, shuffleQ: false });
   }
   function startTicker() {
@@ -383,10 +385,9 @@
               Model IDs, prices, limits, beta headers and product behavior change often. <b>Always check the official documentation</b> at
               <a href="https://platform.claude.com/docs" target="_blank" rel="noopener">platform.claude.com/docs<span class="sr-only"> (opens in a new tab)</span></a>
               and the official course before relying on any detail. The "target" percentage is a study benchmark, not an official passing score.</p></section>
-            <section aria-labelledby="d3b"><h2 id="d3b">Exam update on 17 December 2026</h2>
-              <p>The CCAR exams are being updated on 17 December 2026, and their content, domains, length and timing may change.
-              The Foundations sets here were written against the exam guide that applied before the update and may not match the updated exam.
-              Professional (CCAR-P) practice exams will only be written once the updated guide is published. Until then, the cards marked "Coming soon" are plans, not content.</p></section>
+            <section aria-labelledby="d3b"><h2 id="d3b">Exam guide version</h2>
+              <p>The Foundations mock exams and the drill follow the CCAR-F exam guide v1.2 (December 2026). Sets A–D are older course practice and do not follow the exam blueprint.
+              There are no Professional (CCAR-P) practice exams yet. The cards marked "Coming soon" are plans, not content. Anthropic can change an exam guide without notice, so read the current guide before you register.</p></section>
             <section aria-labelledby="d4"><h2 id="d4">No guarantee of results</h2>
               <p>Scoring well here does not guarantee that you will pass any certification exam. The material is provided "as is", without warranty of any kind,
               and the author is not liable for any outcome of using it.</p></section>
@@ -447,7 +448,7 @@
         ${s.description ? `<p>${inline(s.description)}</p>` : ""}
         <dl class="facts"><div><dt>Duration</dt><dd>${s.minutes || "?"} min</dd></div><div><dt>Questions</dt><dd>${s.questions.length}</dd></div>
           <div><dt>Format</dt><dd>${s.shuffle ? "Shuffled" : multi ? `${multi} multi` : "Single"}${core ? ` · ${core} core` : ""}</dd></div></dl>
-        <div class="chips" aria-label="Courses covered">${sortMods(Object.keys(mods)).map((m) => `<span class="chip" title="${esc(modName(m))}">${m} · ${mods[m]}</span>`).join("")}</div>
+        <div class="chips" aria-label="Topics covered">${sortMods(Object.keys(mods)).map((m) => `<span class="chip" title="${esc(modName(m))}">${m} · ${mods[m]}</span>`).join("")}</div>
         ${s.warnings.length ? `<details class="warn-box"><summary>${s.warnings.length} question(s) skipped</summary><ul>${s.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></details>` : ""}
         <div class="card-foot">
           <span class="muted">${st ? `Best <b class="${st.best >= pass ? "ok" : ""}">${st.best}%</b> · Last ${st.last}%` : "Not attempted"}</span>
@@ -462,14 +463,14 @@
         <h3 id="${id}">${esc(p.title)}</h3>
         ${p.description ? `<p>${inline(p.description)}</p>` : ""}
         <dl class="facts"><div><dt>Duration</dt><dd>${p.minutes ? p.minutes + " min" : "TBA"}</dd></div><div><dt>Questions</dt><dd>${p.questions || "TBA"}</dd></div><div><dt>Status</dt><dd>Planned</dd></div></dl>
-        <div class="card-foot"><span class="muted">After the 17 Dec 2026 update</span><button class="btn" disabled>Not yet available</button></div></article></li>`;
+        <div class="card-foot"><span class="muted">Planned</span><button class="btn" disabled>Not yet available</button></div></article></li>`;
     };
     const rs = randomSpec();
     const randomCard = totalQ ? `<li><article class="exam-card" aria-labelledby="t-random">
       <div class="card-top"><span class="code">CCAR${esc(prefs.track)}-RND</span><span class="badge ready">Ready</span></div>
-      <h3 id="t-random">Random mock exam</h3><p>${rs.n} questions drawn at random from every ${esc(tc.name)} set. A new paper each time.</p>
+      <h3 id="t-random">Random mock exam</h3><p>${rs.n} questions drawn at random from the current ${esc(tc.name)} sets. A new paper each time.</p>
       <dl class="facts"><div><dt>Duration</dt><dd>${rs.minutes} min</dd></div><div><dt>Questions</dt><dd>${rs.n}</dd></div><div><dt>Format</dt><dd>Mixed</dd></div></dl>
-      <div class="card-foot"><span class="muted">Pool of ${totalQ}</span><button class="btn primary" id="go-random" data-action="brief" data-key="__random" ${attempt ? 'disabled aria-describedby="busy-note"' : ""}>Launch exam</button></div></article></li>` : "";
+      <div class="card-foot"><span class="muted">Pool of ${randomPool().length}</span><button class="btn primary" id="go-random" data-action="brief" data-key="__random" ${attempt ? 'disabled aria-describedby="busy-note"' : ""}>Launch exam</button></div></article></li>` : "";
     const otherBusy = (t) => t !== prefs.track && !!store.get(keysFor(t).attempt, null);
 
     paint(`<a class="skip" href="#main">Skip to content</a>${ubar()}
@@ -489,7 +490,7 @@
           ${trackIds().map((t) => { const c = trackCfg(t); return `<button type="button" class="track-btn" id="track-${t}" data-action="track" data-val="${t}" aria-pressed="${t === prefs.track}">
             <span class="track-code">${esc(c.code)}</span><span class="track-name">${esc(c.name)}</span>${otherBusy(t) ? '<span class="track-busy">Exam paused</span>' : ""}</button>`; }).join("")}
         </nav>
-        ${tc.notice ? `<div class="notice update" role="note"><div><b>Exam update · 17 December 2026</b><div class="small">${esc(tc.notice)}</div></div></div>` : ""}
+        ${tc.notice ? `<div class="notice update" role="note"><div><b>${esc(tc.noticeTitle || "Exam information")}</b><div class="small">${esc(tc.notice)}</div></div></div>` : ""}
         ${notice ? `<div class="notice info" role="status">${esc(notice)}</div>` : ""}
         ${DATA.errors.length ? `<div class="notice error" role="alert">${DATA.errors.map(esc).join("<br>")}</div>` : ""}
         ${attempt ? `<div class="notice resume" role="region" aria-label="Exam in progress"><div><b>Exam in progress:</b> ${esc(attempt.title)} · ${answeredCount()}/${attempt.qkeys.length} answered · ${fmtTime(attempt.remainingMs)} left (paused)
@@ -500,13 +501,13 @@
           <div class="sec-head"><div><h2 id="exams-h">${esc(tc.name)} exams <span class="code">${esc(tc.code)}</span></h2><p>Launch opens the exam briefing, where you choose Exam or Practice mode.</p></div>
             ${DATA_SOURCE === "sets.json" ? "" : `<button class="btn small" id="btn-reload" data-action="reload">Reload sets</button>`}</div>
           ${mocks.length ? `<h3 class="group-label">Mock exams &amp; drills</h3><ul class="exam-grid">${mocks.map(card).join("")}${randomCard}</ul>` : ""}
-          ${pack.length ? `<h3 class="group-label">Study-pack practice sets</h3><ul class="exam-grid">${pack.map(card).join("")}${mocks.length ? "" : randomCard}</ul>` : ""}
-          ${planned.length ? `<h3 class="group-label">Planned after the exam update</h3><ul class="exam-grid">${planned.map(soonCard).join("")}</ul>` : ""}
+          ${pack.length ? `<h3 class="group-label">Course practice (before guide v1.2)</h3><ul class="exam-grid">${pack.map(card).join("")}${mocks.length ? "" : randomCard}</ul>` : ""}
+          ${planned.length ? `<h3 class="group-label">Planned</h3><ul class="exam-grid">${planned.map(soonCard).join("")}</ul>` : ""}
           ${!sets.length && !planned.length ? `<p class="muted">No exams in this track yet.</p>` : ""}
         </section>
 
         ${h.length ? `<div class="two-col">
-          <section class="panel" aria-labelledby="perf-h"><h2 id="perf-h">Course accuracy · ${esc(tc.code)}</h2>${moduleBars(agg)}</section>
+          <section class="panel" aria-labelledby="perf-h"><h2 id="perf-h">Topic accuracy · ${esc(tc.code)}</h2>${moduleBars(agg)}</section>
           <section class="panel" aria-labelledby="hist-h"><h2 id="hist-h">Recent attempts · ${esc(tc.code)}</h2><div class="table-wrap"><table class="hist">
             <thead><tr><th scope="col">Date</th><th scope="col">Exam</th><th scope="col">Score</th><th scope="col">Time</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>
             ${h.slice(0, 10).map((r, i) => `<tr><td>${fmtDate(r.finishedAt)}</td><td>${esc(r.title)} <span class="muted small">(${r.mode})</span></td>
@@ -541,7 +542,7 @@
         <div class="brief-card">
           <div class="brief-head"><span class="code">${isRandom ? `CCAR${esc(prefs.track)}-RND` : esc(examCode(s))}</span>
             <h1 id="brief-h" tabindex="-1">${isRandom ? "Random mock exam" : esc(s.title)}</h1>
-            ${!isRandom && s.description ? `<p class="muted">${inline(s.description)}</p>` : isRandom ? `<p class="muted">${n} questions drawn at random from all ${trackSets().length} ${esc(trackCfg().name)} sets.</p>` : ""}
+            ${!isRandom && s.description ? `<p class="muted">${inline(s.description)}</p>` : isRandom ? `<p class="muted">${n} questions drawn at random from the current ${esc(trackCfg().name)} sets.</p>` : ""}
             <dl class="facts"><div><dt>Questions</dt><dd>${n}</dd></div><div><dt>Time limit</dt><dd>${minutes} min</dd></div>
               <div><dt>Item types</dt><dd>${multi == null ? "Mixed" : multi ? `Single + ${multi} multi` : "Single answer"}</dd></div><div><dt>Target</dt><dd>${passPct()}%</dd></div></dl>
           </div>
@@ -756,7 +757,7 @@
             </div>
           </div>
         </section>
-        <section class="panel" aria-labelledby="mod-h"><h2 id="mod-h">Performance by course</h2>${moduleBars(res.modules)}</section>
+        <section class="panel" aria-labelledby="mod-h"><h2 id="mod-h">Performance by topic</h2>${moduleBars(res.modules)}</section>
         <section class="panel" aria-labelledby="rev-h">
           <div class="review-head"><h2 id="rev-h">Answers &amp; reasoning</h2>
             <div class="seg" role="group" aria-label="Filter questions">${["all", "incorrect", "correct", "unanswered", "flagged", "core"].filter((f) => f === "all" || count(f)).map((f) => `<button type="button" id="rf-${f}" data-action="rfilter" data-val="${f}" aria-pressed="${resultFilter === f}">${f[0].toUpperCase() + f.slice(1)} (${count(f)})</button>`).join("")}</div></div>

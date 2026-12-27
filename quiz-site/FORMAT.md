@@ -31,7 +31,7 @@ python3 quiz-site/build_static.py --out _site && node quiz-site/validate.js _sit
 ## Tracks and where questions come from
 `quiz.config.json` defines:
 - **`tracks`**: `F` = CCAR-F Foundations, `P` = CCAR-P Professional. Each track has a `notice` shown on the dashboard and a list of `placeholders` (planned exams, rendered as disabled "Coming soon" cards).
-- **`moduleNames`**: course codes C1–C10, shown as section names, chips and score-report rows.
+- **`moduleNames`**: exam domains D1–D5 and course codes C1–C10, shown as section names, chips and score-report rows.
 - **`sources`**, each tagged with a `track`:
   - `../03-practice-exams.md` → Foundations Sets A–D (course ranges and timing per set are in the config)
   - `sets/foundations/` → every `.md` file here is a CCAR-F set
@@ -39,7 +39,7 @@ python3 quiz-site/build_static.py --out _site && node quiz-site/validate.js _sit
 
 Files starting with `_` or `.` are ignored (each folder has a `_README.md`).
 
-**After the 17 December 2026 exam update:** when a planned exam's set is added, remove its entry from that track's `placeholders`, and update or remove the track `notice`. Re-check Sets A–D against the new Foundations exam guide.
+**Current exam guide:** CCAR-F v1.2 (December 2026). When you add a planned exam, remove its entry from that track's `placeholders`. When Anthropic publishes a new guide, update the track `notice`. The random mock uses only the files in `sets/`, not Sets A–D.
 
 ## Set file format
 ```markdown
@@ -52,7 +52,7 @@ shuffle: always                  # optional: always shuffle questions and option
 ---
 # SET K (mock exam 1)
 
-## C3 Platform & Model Foundations    # a heading with a course code C1–C10 sets the course for the questions below it
+## D1 Agentic Architecture & Orchestration    # a heading with a code D1–D5 (domain) or C1–C10 (course) sets the topic for the questions below it
 
 **K1.** Question stem. Add #core at the end to tag a repeated must-remember item.
 - A. Option text
@@ -75,7 +75,7 @@ shuffle: always                  # optional: always shuffle questions and option
 ```
 
 Rules the parser relies on:
-- **IDs:** question IDs are 1–3 capital letters plus a number (`K1`, `MR12`), written as `**K1.**`. The letters must be **unique across the track**; `A`–`D` are already used by Sets A–D.
+- **IDs:** question IDs are 1–3 capital letters plus a number (`K1`, `MR12`), written as `**K1.**`. The letters must be **unique across the track**; `A`–`D` are used by Sets A–D, and `E`, `F` and `MR` by the current sets.
 - **Options:** list items `- A.` to `- F.`.
 - **Answers:** `**K1 – C.**` (an en dash, a hyphen, or just a space all work) followed by the reasoning. A table row `| K1 | C |` also works as a fallback.
 - **Multi-select:** more than one answer letter makes the question multi-select; the UI asks for exactly that many.
@@ -83,15 +83,16 @@ Rules the parser relies on:
 
 ## Prompt to generate a new set with Claude
 ```
-Read claude-architect-exam-prep/01-full-study-notes.md (the CCAR notes, courses C1–C10),
-the updated <Foundations|Professional> exam guide published on 17 December 2026,
+Read claude-architect-exam-prep/04-ccar-f-blueprint-notes.md,
+the current official <Foundations|Professional> exam guide,
 and quiz-site/FORMAT.md. Write a new practice set in that exact format as
 claude-architect-exam-prep/quiz-site/sets/<foundations|professional>/set-<ID>.md:
 - <N> questions, minutes: <M>, IDs <ID>1–<ID><N> (ID letters unused in this track)
-- "## C<n> <course name>" headings, weighting courses as the updated exam guide does
+- "## D<n> <domain name>" headings, with the domain weights of the exam guide
 - 8–10 items tagged #core that re-test the most important must-remember facts
 - 3–4 "(Choose TWO)" items with 5 options, 2+ NOT stems, at least one ordering item
-- scenario stems with plausible distractors; balance correct letters across A–D
+- scenario stems with plausible distractors; balance correct letters across A–D;
+  the correct option must not be the longest option in more than 25–30% of the questions
 - every answer gets 1–3 sentences of reasoning saying why the distractors are wrong
 - use only facts from the notes and the exam guide; don't invent numbers
 Then run: python3 quiz-site/build_static.py --out _site && node quiz-site/validate.js _site/sets.json
