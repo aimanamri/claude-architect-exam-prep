@@ -47,6 +47,37 @@
       ]
     }
   },
+  "notes": [
+    {
+      "id": "blueprint",
+      "track": "F",
+      "path": "../04-ccar-f-blueprint-notes.md",
+      "title": "Blueprint notes (guide v1.2)",
+      "description": "Start here. The 5 exam domains of the current CCAR-F guide, with key facts and rules."
+    },
+    {
+      "id": "recall",
+      "track": "F",
+      "path": "../02-commute-recall.md",
+      "title": "Recall cards",
+      "description": "Short facts for courses C1 to C10, with a list of numbers to memorize."
+    },
+    {
+      "id": "c3",
+      "track": "F",
+      "path": "../00-platform-model-foundations-notes.md",
+      "until": "## Mini quiz",
+      "title": "C3 notes: Platform and models",
+      "description": "Behavior, entry points, the capability layer, memory, model choice and context."
+    },
+    {
+      "id": "full",
+      "track": "F",
+      "path": "../01-full-study-notes.md",
+      "title": "C1 to C10 notes",
+      "description": "All course notes, with code, checkpoint answers and a symptom table. Some topics are not in guide v1.2."
+    }
+  ],
   "sources": [
     {
       "path": "../03-practice-exams.md",

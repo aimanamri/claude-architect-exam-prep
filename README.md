@@ -50,6 +50,7 @@ Pick **CCAR-F Foundations** or **CCAR-P Professional** at the top of the dashboa
 - **Exam portal:** dashboard, briefing screen, a timer you can hide, pause/resume, flag for review, question navigator, strike-out, and Exam or Practice mode.
 - **Accessibility:** A−/A+ text size, high-contrast dark mode, highlighter, resizable split view for long scenarios, full keyboard control, and WCAG AA contrast.
 - **Score report:** a per-domain breakdown, reasoning for every answer, retake, and "retry missed".
+- **Study notes:** **Notes** in the top bar opens the CCAR-F notes. Each section starts closed, so you can test your recall first.
 - **Installable PWA:** works offline, with a pixel-art icon made from a [Pixelbolt](https://github.com/skulitom/Pixelbolt) recipe.
 - **Private:** progress stays in your browser's `localStorage`.
 
