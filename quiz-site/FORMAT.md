@@ -28,6 +28,9 @@ python3 quiz-site/build_static.py --out _site && node quiz-site/validate.js _sit
 - duplicate set keys
 - a track with neither sets nor planned exams
 
+## Notes pages
+`notes` in `quiz.config.json` lists the files that the **Notes** button opens. Each entry has `id` (used in the link `#notes/<id>`), `track` (`F` or `P`), `path`, `title` and `description`. Optional: `until`, a heading; the page leaves out that heading and all text after it. Each `##` heading in the file becomes a section that you can open and close.
+
 ## Tracks and where questions come from
 `quiz.config.json` defines:
 - **`tracks`**: `F` = CCAR-F Foundations, `P` = CCAR-P Professional. Each track has a `notice` shown on the dashboard and a list of `placeholders` (planned exams, rendered as disabled "Coming soon" cards).
