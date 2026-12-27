@@ -8,7 +8,7 @@
   const ANS = /^\s*(?:[-*]\s+)?\*\*([A-Z]{1,3})(\d{1,3})\s*(?:[–—-]\s*)?([A-F](?:\s*[,+&]\s*[A-F])*)\.?\*\*[.:]?\s*(.*)$/;
   const HEADING = /^(#{1,6})\s+(.*)$/;
   const SET_HEAD = /^#{1,2}\s+SET\s+([A-Z]{1,3})\b\s*(.*)$/i;
-  const MODULE = /\b((?:M|C)(?:10|[1-9]))\b/; // module (M1–M9) or course (C1–C10) code in a heading
+  const MODULE = /\b((?:M|C|D)(?:10|[1-9]))\b/; // module (M1–M9), course (C1–C10) or exam domain (D1–D5) code in a heading
   const CORE_TAG = /(^|\s)#core\b/i;
 
   function parseFrontmatter(text) {

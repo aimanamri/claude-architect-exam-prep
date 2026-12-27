@@ -9,7 +9,7 @@
 ![Status](https://img.shields.io/badge/status-in%20progress-D97757?style=for-the-badge&labelColor=1a1917)
 ![CCAR-F](https://img.shields.io/badge/CCAR--F-notes%20ready-F3AA8A?style=for-the-badge&labelColor=1a1917)
 ![CCAR-P](https://img.shields.io/badge/CCAR--P-planned-8A8478?style=for-the-badge&labelColor=1a1917)
-![Practice sets](https://img.shields.io/badge/practice%20sets-4-F3AA8A?style=for-the-badge&labelColor=1a1917)
+![Practice sets](https://img.shields.io/badge/practice%20sets-7-F3AA8A?style=for-the-badge&labelColor=1a1917)
 
 **Study notes and practice exams for the Claude Certified Architect certification.**
 
@@ -19,16 +19,16 @@
 
 </div>
 
-> **Work in progress.** The CCAR-F notes, practice sets and the timed [exam portal](https://aimanamri.github.io/claude-architect-exam-prep/) are here now. The CCAR exams are being updated on **17 December 2026**: CCAR-F content will be reviewed against the new guide, and new mocks plus CCAR-P material come after it is published.
+> **Updated for exam guide v1.2 (December 2026).** The blueprint notes, two full mock exams and the drill follow the 5 domains of the CCAR-F guide. Practise on the [exam portal](https://aimanamri.github.io/claude-architect-exam-prep/). CCAR-P is planned.
 
 ## Choose your track
 
 | | **CCAR-F**: Foundations | **CCAR-P**: Professional |
 |---|---|---|
 | **Status** | Notes and practice sets ready | Planned |
-| **What's here** | Notes for all 10 Architect courses, commute cards, 4 practice sets | Nothing yet, waiting on the new exam guide |
-| **Start with** | [`00-platform-model-foundations-notes.md`](00-platform-model-foundations-notes.md) | See the [roadmap](#roadmap) |
-| **Exam portal** | Sets A–D, random mock; more mocks after 17 Dec | Track scaffolded: planned exams shown as "Coming soon" |
+| **What's here** | Blueprint notes for guide v1.2, 2 mock exams, a drill, notes for 10 courses, 4 course practice sets | Nothing yet |
+| **Start with** | [`04-ccar-f-blueprint-notes.md`](04-ccar-f-blueprint-notes.md) | See the [roadmap](#roadmap) |
+| **Exam portal** | 2 mock exams, drill, random mock, and older Sets A–D | Planned exams shown as "Coming soon" |
 
 ## Exam portal
 
@@ -41,15 +41,15 @@ Free, no sign-up, runs in the browser. It's checked by CI and redeployed on ever
 
 Pick **CCAR-F Foundations** or **CCAR-P Professional** at the top of the dashboard. Each track keeps its own exams, progress and history.
 
-| Track | Available now | After the 17 Dec 2026 update |
+| Track | Available now | Planned |
 |---|---|---|
-| **CCAR-F** | Sets A–D (124 questions), random mock | Mock exams 1–2, Good/Better/Best set, Must-Remember drill; Sets A–D reviewed |
+| **CCAR-F** | Mock exams 1–2 (60 questions, 120 minutes each), Must-Remember drill (35), random mock, Sets A–D (124, course practice) | Good/Better/Best set |
 | **CCAR-P** | Planned exams listed as "Coming soon" | Mock exams, case-study set, Good/Better/Best set, Must-Remember drill |
 
 **Features** (shared with the [Developer exam portal](https://github.com/aimanamri/claude-dev-exam-prep)):
 - **Exam portal:** dashboard, briefing screen, a timer you can hide, pause/resume, flag for review, question navigator, strike-out, and Exam or Practice mode.
 - **Accessibility:** A−/A+ text size, high-contrast dark mode, highlighter, resizable split view for long scenarios, full keyboard control, and WCAG AA contrast.
-- **Score report:** a per-course (C1–C10) breakdown, reasoning for every answer, retake, and "retry missed".
+- **Score report:** a per-domain breakdown, reasoning for every answer, retake, and "retry missed".
 - **Installable PWA:** works offline, with a pixel-art icon made from a [Pixelbolt](https://github.com/skulitom/Pixelbolt) recipe.
 - **Private:** progress stays in your browser's `localStorage`.
 
@@ -73,11 +73,11 @@ For CCAR-F. Each step feeds the next.
 
 | Step | Do this | Why |
 |:-:|---|---|
-| **1** | Read the foundations notes ([`00`](00-platform-model-foundations-notes.md)) | The four decisions behind every session: entry point, capability layer, model, context |
-| **2** | Read the full notes ([`01`](01-full-study-notes.md)) | All ten courses, each with must-remember facts, syntax, debug priority and trade-offs |
-| **3** | Reread the recall cards daily ([`02`](02-commute-recall.md)) | Short, phone-friendly blocks: one per stop |
-| **4** | Take Sets A and B | 32 questions each, course-style: "it worked in dev, broke in prod; pick the targeted fix" |
-| **5** | Take Sets C and D | 30 questions each, certification-style: BEST/FIRST/NOT, choose-two and ordering items |
+| **1** | Read the blueprint notes ([`04`](04-ccar-f-blueprint-notes.md)) | The 5 domains and 30 task statements of the current exam guide |
+| **2** | Take mock exam 1 on the [exam portal](https://aimanamri.github.io/claude-architect-exam-prep/) | 60 questions in 120 minutes, the same format as the exam |
+| **3** | Do the Must-Remember drill daily | 35 short questions |
+| **4** | Take mock exam 2 | Find the domains that are still weak |
+| **5** | Use the course notes ([`00`](00-platform-model-foundations-notes.md), [`01`](01-full-study-notes.md)) and Sets A–D for background | They do not follow the exam blueprint |
 
 Two ideas repeat across the whole path:
 - **Technically:** put the right thing in the right layer (prompt vs Skill vs hook vs tool vs MCP vs subagent; proxy vs gateway; Enterprise vs cloud path).
@@ -115,9 +115,10 @@ Notes follow the ten courses on the Skilljar **Claude Architect** learning path.
 - [x] CCAR-F notes for all ten courses
 - [x] Commute recall cards
 - [x] Practice Sets A–D with answers and reasoning
-- [ ] Review everything against the new exam guide (17 December)
+- [x] Blueprint notes, two mock exams and a drill for exam guide v1.2
+- [ ] Review Sets A–D against exam guide v1.2
 - [x] Timed exam portal with CCAR-F / CCAR-P tracks, PWA and CI ([#1](https://github.com/aimanamri/claude-architect-exam-prep/issues/1))
-- [ ] CCAR-F mock exams, Good/Better/Best set and Must-Remember drill (after 17 December)
+- [ ] CCAR-F Good/Better/Best set
 - [ ] CCAR-P notes and practice sets
 
 ## Repo map
@@ -127,7 +128,8 @@ Notes follow the ten courses on the Skilljar **Claude Architect** learning path.
 ├── 00-platform-model-foundations-notes.md   the foundational course (C3)
 ├── 01-full-study-notes.md                   all ten courses
 ├── 02-commute-recall.md                     recall cards
-├── 03-practice-exams.md                     Sets A–D with answers and reasoning
+├── 03-practice-exams.md                     Sets A–D: course practice from before guide v1.2
+├── 04-ccar-f-blueprint-notes.md             CCAR-F guide v1.2: 5 domains, 30 task statements
 ├── quiz-site/                               exam portal / PWA (server.py, static build, validate.js, sets/, icons/)
 ├── .github/workflows/                       ci.yml (checks) and pages.yml (deploy)
 ├── assets/                                  README pixel art and the script that generates it
